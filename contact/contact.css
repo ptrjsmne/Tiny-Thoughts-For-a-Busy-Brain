@@ -164,6 +164,19 @@ body {
     opacity: 0.8;
 }
 
+
+/* --- LINK KELUAR (INSTAGRAM) --- */
+.contact-info a {
+    color: var(--text-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+}
+
+.contact-info a:hover {
+    opacity: 0.6;
+}
+
 /* --- RESPONSIVE UNTUK HALAMAN BARU (Mobile) --- */
 @media (max-width: 768px) {
     .page-title { font-size: 3rem; }

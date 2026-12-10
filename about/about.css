@@ -117,6 +117,120 @@ body {
     margin-bottom: 1rem;
 }
 
+
+/* --- LINK KELUAR (INSTAGRAM) --- */
+.social-line {
+    margin-top: 1.5rem;
+}
+
+.social-line a {
+    color: var(--text-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 500;
+}
+
+.social-line a:hover {
+    opacity: 0.6;
+}
+
+/* --- FORM DI HALAMAN ABOUT --- */
+.about-form-section {
+    padding: 0 4rem 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.about-form-wrapper {
+    background: var(--bg-light);
+    padding: 3rem;
+    box-shadow: 10px 10px 0px rgba(26, 26, 26, 0.05);
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.about-form-wrapper .pre-title {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.about-form-wrapper h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.form-subtitle {
+    font-size: 1rem;
+    color: var(--text-dark);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.about-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 10px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.3s;
+    resize: vertical;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-bottom: 1px solid var(--text-dark);
+}
+
+.submit-btn {
+    background: var(--text-dark);
+    color: var(--bg-light);
+    border: none;
+    padding: 1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    opacity: 0.8;
+}
+
+.form-success {
+    margin-top: 1.5rem;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
 /* --- RESPONSIVE UNTUK HALAMAN BARU (Mobile) --- */
 @media (max-width: 768px) {
     .page-title { font-size: 3rem; }
