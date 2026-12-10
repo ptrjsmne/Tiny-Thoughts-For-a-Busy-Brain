@@ -1,0 +1,254 @@
+/* --- RESET & VARIABEL --- */
+:root {
+    --bg-color: #E8E3D9; /* Warna krem khas editorial */
+    --bg-light: #F4F1EC;
+    --text-dark: #1A1A1A;
+    --text-muted: #666;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark) !important; /* Memaksa warna hitam */
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+}
+
+.nav-links a:hover {
+    opacity: 0.5;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* --- HEADER HALAMAN (Digunakan di Articles) --- */
+.page-header {
+    text-align: center;
+    padding: 5rem 2rem 3rem 2rem;
+}
+
+.page-title {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 400;
+    letter-spacing: -1px;
+    text-align: center;
+}
+
+.page-subtitle {
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+/* --- BLOG SECTION --- */
+.blog-section {
+    padding: 6rem 4rem;
+    background-color: var(--bg-light);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.pre-title {
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-top: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background-color: var(--text-dark);
+    margin: 1.5rem auto 0;
+}
+
+/* --- GRID: susunan kartu artikel ---
+   Bagian ini yang memakai CSS Grid. Kegunaannya buat menyusun
+   kartu-kartu artikel jadi 3 kolom yang sejajar dan rapi,
+   biar tampilannya kayak rak majalah, bukan numpuk ke bawah. */
+.blog-grid {
+    display: grid; /* Mengaktifkan layout grid di wadah kartu ini */
+    grid-template-columns: repeat(3, 1fr); /* Dibagi 3 kolom, tiap kolom lebarnya sama rata (1fr = 1 bagian) */
+    gap: 3rem; /* Jarak antar kartu, ke samping dan ke bawah sama-sama 3rem */
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.img-box {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.blog-card:hover .img-box img {
+    transform: scale(1.05); /* Efek zoom saat di-hover */
+}
+
+.date {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.blog-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+}
+
+.blog-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.card-footer {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+/* --- RESPONSIVE (TABLET & MOBILE) --- */
+@media (max-width: 1100px) {
+    .title { font-size: 5.5rem; }
+    .hero-image { width: 300px; height: 400px; }
+}
+
+@media (max-width: 768px) {
+    .navbar { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    .menu-toggle { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+    .menu-toggle span { width: 25px; height: 2px; background: var(--text-dark); }
+    
+    .hero { padding: 2rem; min-height: auto; }
+    .hero-container { flex-direction: column; text-align: center; }
+    .title { font-size: 4.5rem; }
+    .title.italic { text-align: center; }
+    .text-right { text-align: center; }
+    .deco-text { display: none; }
+    
+    .hero-image { width: 100%; height: 400px; margin: 2rem 0; }
+    
+    .blog-section { padding: 3rem 2rem; }
+    .blog-grid { grid-template-columns: 1fr; gap: 4rem; } /* Grid di layar kecil (HP): kolomnya jadi 1 saja, kartu tersusun ke bawah */
+    
+    .newsletter-popup { width: 90%; left: 5%; right: 5%; bottom: 1rem; }
+}
+
+/* --- RESPONSIVE UNTUK HALAMAN BARU (Mobile) --- */
+@media (max-width: 768px) {
+    .page-title { font-size: 3rem; }
+    
+    .about-container, 
+    .contact-container {
+        flex-direction: column;
+        padding: 3rem 2rem;
+        gap: 2rem;
+    }
+    
+    .about-image {
+        width: 100%;
+        height: 400px;
+    }
+    
+    .contact-form-wrapper {
+        padding: 2rem;
+        width: 100%;
+    }
+}
+
+/* PERBAIKAN CARD ARTIKEL (BIAR GAK JADI LINK BIRU) */
+
+a.blog-card {
+    display: block;
+    text-decoration: none !important; /* Hapus garis bawah */
+    color: inherit !important; /* Warna teks ngikutin warna asli (hitam/abu) */
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+a.blog-card:hover {
+    transform: translateY(-5px); /* Efek naik dikit pas di-hover */
+    opacity: 0.9;
+}
+
+/* Paksa judul (h3) dan teks (p) di dalam card biar warnanya bener */
+a.blog-card h3, 
+a.blog-card p, 
+a.blog-card .date,
+a.blog-card .card-footer span {
+    text-decoration: none !important;
+    color: inherit !important;
